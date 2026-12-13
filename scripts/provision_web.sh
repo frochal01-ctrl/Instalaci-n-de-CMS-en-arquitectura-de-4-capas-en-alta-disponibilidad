@@ -15,19 +15,18 @@ fi
 
 mount -a
 
-# 2. Configurar Nginx como frontal web conectado al PHP-FPM remoto
+# Configura Nginx para servir estáticos desde NFS y delegar PHP por TCP
 cat <<EOF > /etc/nginx/sites-available/wordpress
 server {
     listen 80 default_server;
     server_name _;
+    client_max_body_size 64M;
 
     root /var/www/wordpress;
     index index.php index.html index.htm;
 
-    # Cabecera identificativa del servidor web que responde
     add_header X-Served-By \$hostname always;
 
-    # Recuperar la IP real del visitante enviada por el balanceador
     set_real_ip_from ${LB_IP};
     real_ip_header X-Forwarded-For;
     real_ip_recursive on;
@@ -50,6 +49,7 @@ server {
     }
 }
 EOF
+
 
 ln -sf /etc/nginx/sites-available/wordpress /etc/nginx/sites-enabled/default
 nginx -t
