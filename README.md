@@ -211,6 +211,11 @@ else
 fi
 
 sed -i "s|^;*cgi.fix_pathinfo=.*|cgi.fix_pathinfo=0|" "/etc/php/${PHP_VER}/fpm/php.ini"
+sed -i "s|^upload_max_filesize = .*|upload_max_filesize = 64M|" "/etc/php/${PHP_VER}/fpm/php.ini"
+sed -i "s|^post_max_size = .*|post_max_size = 64M|" "/etc/php/${PHP_VER}/fpm/php.ini"
+
+
+sed -i "s|^;*cgi.fix_pathinfo=.*|cgi.fix_pathinfo=0|" "/etc/php/${PHP_VER}/fpm/php.ini"
 systemctl restart "php${PHP_VER}-fpm"
 systemctl enable "php${PHP_VER}-fpm"
 
@@ -315,6 +320,7 @@ cat <<EOF > /etc/nginx/sites-available/wordpress
 server {
     listen 80 default_server;
     server_name _;
+    client_max_body_size 64M;
 
     root /var/www/wordpress;
     index index.php index.html index.htm;
