@@ -413,7 +413,7 @@ systemctl enable nginx
   ![NFS y PHP-FPM](image/nfs_phpfpm.png)
 - **Reparto de peticiones en el balanceador:**
   ![Balanceo entre frontales web](image/balanceo_web.png)
-- **Reparto de peticiones en el balanceador y WordPress en ejecución:**
+- **WordPress en ejecución:**
   ![WordPress funcionando](image/wordpress_funcionando.png)
 
 ## 4. Arranque del clúster Galera tras apagado total
