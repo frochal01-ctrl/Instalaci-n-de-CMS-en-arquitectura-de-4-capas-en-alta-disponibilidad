@@ -214,8 +214,6 @@ sed -i "s|^;*cgi.fix_pathinfo=.*|cgi.fix_pathinfo=0|" "/etc/php/${PHP_VER}/fpm/p
 sed -i "s|^upload_max_filesize = .*|upload_max_filesize = 64M|" "/etc/php/${PHP_VER}/fpm/php.ini"
 sed -i "s|^post_max_size = .*|post_max_size = 64M|" "/etc/php/${PHP_VER}/fpm/php.ini"
 
-
-sed -i "s|^;*cgi.fix_pathinfo=.*|cgi.fix_pathinfo=0|" "/etc/php/${PHP_VER}/fpm/php.ini"
 systemctl restart "php${PHP_VER}-fpm"
 systemctl enable "php${PHP_VER}-fpm"
 
