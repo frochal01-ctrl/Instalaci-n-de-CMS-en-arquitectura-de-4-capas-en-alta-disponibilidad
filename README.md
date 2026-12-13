@@ -476,6 +476,9 @@ Durante la construcción y puesta en marcha de la infraestructura surgieron los 
 
 ## 7. Screencast de verificación
 
+- **Vídeo demostrativo de la infraestructura y pruebas de alta disponibilidad:**
+  
+
+https://github.com/user-attachments/assets/6b2c7ec0-2e23-41f1-88d9-49413c6569bb
 
 
-- **Vídeo demostrativo de la infraestructura y pruebas de alta disponibilidad:** 
