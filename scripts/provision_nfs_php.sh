@@ -8,7 +8,7 @@ apt-get install -y -qq nfs-kernel-server php-fpm php-mysql php-curl php-gd php-m
 # Detectar versión de PHP instalada en Debian Bookworm (8.2)
 PHP_VER=$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')
 
-# 1. Configurar PHP-FPM en socket TCP restringido a los dos servidores web
+# Configura PHP-FPM en socket TCP restringido a los dos servidores web
 POOL_CONF="/etc/php/${PHP_VER}/fpm/pool.d/www.conf"
 sed -i "s|^listen = .*|listen = ${NFS_IP}:9000|" "${POOL_CONF}"
 if grep -q "^;*listen.allowed_clients" "${POOL_CONF}"; then
@@ -17,8 +17,9 @@ else
     echo "listen.allowed_clients = ${WEB1_IP},${WEB2_IP}" >> "${POOL_CONF}"
 fi
 
-# Seguridad recomendada: cgi.fix_pathinfo=0
 sed -i "s|^;*cgi.fix_pathinfo=.*|cgi.fix_pathinfo=0|" "/etc/php/${PHP_VER}/fpm/php.ini"
+sed -i "s|^upload_max_filesize = .*|upload_max_filesize = 64M|" "/etc/php/${PHP_VER}/fpm/php.ini"
+sed -i "s|^post_max_size = .*|post_max_size = 64M|" "/etc/php/${PHP_VER}/fpm/php.ini"
 
 systemctl restart "php${PHP_VER}-fpm"
 systemctl enable "php${PHP_VER}-fpm"
